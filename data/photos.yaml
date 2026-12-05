@@ -1,0 +1,42 @@
+# Alt text (and optional crop position) for every photo in assets/images/.
+# When you add a new photo to assets/images/, add a line for it here too.
+# The key is the file name. "position" is an optional CSS object-position for cropping.
+
+dock-catch-pink-toy.jpg:
+  alt: A black dog leaps high off the dock, catching a pink toy mid-air
+fastcat-puppy-lure.jpg:
+  alt: A black puppy charges across the grass toward the lure, ears flying
+about-taina-and-luna.jpg:
+  alt: Luna the corgi running happily across the field toward Taina
+dock-chocolate-lab-leap.jpg:
+  alt: A chocolate Lab leaps off the dock at Catskill Mountain K9 Sports
+fastcat-shepherd-bunny.jpg:
+  alt: A tan and black shepherd-type dog lunges at the trash bunny lure, dirt flying
+portrait-luna-bows.jpg:
+  alt: Luna the corgi peeks out from a pile of shiny gift bows
+dock-swim-bumper.jpg:
+  alt: A swimming dog stretches up to grab a hanging bumper toy in the dock diving pool
+fastcat-puppy-closing-in.jpg:
+  alt: A black puppy closes in on the trash bunny lure
+portrait-lab-candy-cane.jpg:
+  alt: A yellow Lab rests its chin on a fuzzy candy cane pillow against a red backdrop
+dock-aussie-launch.jpg:
+  alt: A merle Australian Shepherd flies off the dock, legs stretched out, in front of the Catskill Mountain K9 Sports banner
+dock-lab-air-retrieve.jpg:
+  alt: A yellow Lab leaps over the pool to grab a bumper hanging from a pole
+fastcat-pugs.jpg:
+  alt: Two brindle pugs sprint side by side down the course, ears up and paws off the ground
+fastcat-heeler-bunny.jpg:
+  alt: A blue heeler chomps down on the white trash bunny lure
+portrait-corgi-ornament.jpg:
+  alt: A black and white corgi holds a red ornament in its mouth, standing in green tinsel
+  position: 50% 45%
+services-private-action-session.jpg:
+  alt: A chocolate Lab leaps high off the dock to catch a tug toy as its handler cheers it on
+# Gallery covers are decorative: the card title already names the event.
+gallery-cover-cmk9-fun-run-november.jpg:
+  alt: ""
+gallery-cover-bleus-k9-fun-run.jpg:
+  alt: ""
+gallery-cover-cmk9-yappy-howloween.jpg:
+  alt: ""

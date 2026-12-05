@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  {{- if .IsHome }}<div class="site-footer__stripes" aria-hidden="true"></div>{{ end }}
+  <div class="container site-footer__inner">
+    {{- $logo := (resources.Get "brand/logo-horizontal.png").Resize "x112 png" }}
+    <a class="site-footer__logo" href="{{ "" | relURL }}"><img src="{{ $logo.RelPermalink }}" alt="LunaClick Photos home" width="{{ div $logo.Width 2 }}" height="56" loading="lazy"></a>
+    <nav aria-label="Footer">
+      <ul>
+        {{- range site.Menus.footer }}
+        <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{- end }}
+        <li><a href="{{ "#book" | relURL }}">Contact</a></li>
+      </ul>
+    </nav>
+    <small>© {{ now.Year }} LunaClick Photos</small>
+  </div>
+</footer>

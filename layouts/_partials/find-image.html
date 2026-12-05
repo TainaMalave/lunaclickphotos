@@ -1,0 +1,5 @@
+{{- /* Look up an image by file name: the page's own folder first, then assets/images/. */ -}}
+{{- $img := "" -}}
+{{- with .page -}}{{- with .Resources.Get $.name -}}{{- $img = . -}}{{- end -}}{{- end -}}
+{{- if not $img -}}{{- $img = resources.Get (printf "images/%s" .name) -}}{{- end -}}
+{{- return $img -}}

@@ -1,0 +1,20 @@
+{{- /* Returns dict img (1200px-wide resource) + alt for social sharing. */ -}}
+{{- $name := .Params.image | default .Params.cover -}}
+{{- $src := "" -}}
+{{- $alt := "" -}}
+{{- with $name -}}
+  {{- $src = partial "find-image.html" (dict "page" $ "name" .) -}}
+  {{- $alt = $.Params.coverAlt | default (index hugo.Data.photos . | default dict).alt -}}
+{{- end -}}
+{{- $out := dict -}}
+{{- if $src -}}
+  {{- $out = dict "img" ($src.Fill "1200x630 jpg q82 smart") "alt" ($alt | default .Title) -}}
+{{- else -}}
+  {{- $logo := resources.Get "brand/logo-square.png" -}}
+  {{- $fit := $logo.Fit "560x560 png" -}}
+  {{- $padX := div (sub 1200 $fit.Width) 2 -}}
+  {{- $padY := div (sub 630 $fit.Height) 2 -}}
+  {{- $img := $fit.Filter (images.Padding $padY (sub (sub 1200 $fit.Width) $padX) (sub (sub 630 $fit.Height) $padY) $padX "#F7F1E3") -}}
+  {{- $out = dict "img" ($img.Process "jpg q85") "alt" "LunaClick Photos logo: a corgi peeking over a camera" -}}
+{{- end -}}
+{{- return $out -}}

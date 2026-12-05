@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{- $m := partial "post-meta.html" . }}
+<article>
+  <header class="container post-head">
+    <a class="text-link" style="font-size:15px" href="{{ "blog/" | relURL }}">Back to the blog</a>
+    {{- with $m.category }}
+    <a class="cat-pill" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end }}
+    <h1 class="h1">{{ .Title }}</h1>
+    <div class="byline">
+      {{- $mark := (resources.Get "brand/luna-mark.png").Resize "68x png" }}
+      <div class="byline__avatar" aria-hidden="true"><img src="{{ $mark.RelPermalink }}" alt="" width="34" height="{{ div $mark.Height 2 }}"></div>
+      <p><strong>Taina</strong><br><time datetime="{{ .Date.Format "2006-01-02" }}">{{ $m.date }}</time> · {{ $m.minutes }} min read</p>
+    </div>
+  </header>
+
+  {{- with .Params.cover }}
+  <div class="container post-cover">
+    {{ partial "post-cover.html" (dict "page" $ "class" "photo photo--lg" "eager" true "sizes" "(min-width: 1240px) 1112px, calc(100vw - 40px)") }}
+  </div>
+  {{- end }}
+
+  <div class="container">
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+
+  <div class="container" style="max-width:820px; padding-top:32px; padding-bottom:96px">
+    <aside class="inline-cta on-plum" aria-labelledby="post-cta-h">
+      {{- $mark2 := (resources.Get "brand/luna-mark.png").Resize "176x png" }}
+      <img src="{{ $mark2.RelPermalink }}" alt="" width="88" height="{{ div $mark2.Height 2 }}" loading="lazy">
+      <div>
+        <h2 id="post-cta-h">Ready for your session?</h2>
+        <p>Tell me about your dog and what you have in mind.</p>
+      </div>
+      <a class="btn btn--on-plum" href="{{ "#book" | relURL }}">Book a session</a>
+    </aside>
+  </div>
+</article>
+
+{{- $related := first 3 (where (site.RegularPages.Related .) "Section" "blog") }}
+{{- with $related }}
+<section class="bg-sand" aria-labelledby="related-h">
+  <div class="container stack" style="padding-block:88px; gap:36px">
+    <h2 id="related-h" class="h2 h2--sm">Keep reading</h2>
+    <div class="grid grid--3">
+      {{- range . }}
+      {{ partial "post-card.html" (dict "page" . "style" "card") }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+{{ end }}

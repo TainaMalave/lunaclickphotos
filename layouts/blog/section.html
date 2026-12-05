@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "blog" }}
+{{- $pager := .Paginate $posts }}
+{{- $items := $pager.Pages }}
+<section class="container stack" style="padding-top:56px; padding-bottom:40px; gap:28px" aria-labelledby="page-h">
+  <div class="stack" style="gap:14px; max-width:760px">
+    <h1 id="page-h" class="h1">{{ .Title }}</h1>
+    <p class="lede">Event recaps, session tips, and the dogs I get to photograph.</p>
+  </div>
+  {{ partial "category-chips.html" . }}
+</section>
+
+{{- if and (eq $pager.PageNumber 1) (gt (len $items) 0) }}
+  {{- $featured := index $items 0 }}
+  {{- $items = after 1 $items }}
+  {{- $m := partial "post-meta.html" $featured }}
+<section class="container" style="padding-bottom:64px" aria-label="Latest post">
+  <a class="featured-post" href="{{ $featured.RelPermalink }}">
+    <div class="featured-post__media">
+      {{ partial "post-cover.html" (dict "page" $featured "sizes" "(min-width: 1240px) 660px, (min-width: 1000px) 54vw, 100vw" "eager" true) }}
+    </div>
+    <div class="featured-post__body">
+      <p class="eyebrow eyebrow--sm">{{ with $m.category }}{{ .Title }}{{ else }}{{ $m.label }}{{ end }} · Latest</p>
+      <h2>{{ $featured.Title }}</h2>
+      {{ with $featured.Params.excerpt | default $featured.Summary }}<p class="body-text" style="line-height:1.6">{{ . | plainify }}</p>{{ end }}
+      <p class="meta"><time datetime="{{ $featured.Date.Format "2006-01-02" }}">{{ $m.date }}</time> · {{ $m.minutes }} min read</p>
+    </div>
+  </a>
+</section>
+{{- end }}
+
+{{ partial "post-grid.html" (dict "items" $items "pager" $pager) }}
+
+{{ partial "cta-band.html" (dict "title" "Want your dog on the blog next?" "text" "Book an action or portrait session and let's make some frames worth bragging about.") }}
+{{ end }}

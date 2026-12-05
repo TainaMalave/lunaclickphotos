@@ -1,0 +1,71 @@
+# Builds the Hugo site and publishes it to GitHub Pages.
+#
+# Automatic runs are switched OFF until hosting is decided: right now this only
+# runs when started by hand from the Actions tab. To turn on GitHub Pages:
+#   1. Repo Settings -> Pages -> Source: GitHub Actions
+#   2. Uncomment the "push" and "schedule" triggers below. The nightly run makes
+#      past events drop off the Event galleries page and keeps the footer year current.
+name: Deploy site
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   # 05:10 UTC = 12:10 am Eastern (EST) / 1:10 am (EDT)
+  #   - cron: "10 5 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.171.1
+      TZ: America/New_York
+    steps:
+      - name: Install Hugo
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
+          sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Cache processed images
+        uses: actions/cache@v4
+        with:
+          path: resources/_gen
+          key: hugo-resources-${{ hashFiles('assets/images/**', 'content/**/*.jpg', 'content/**/*.jpeg', 'content/**/*.png') }}
+          restore-keys: hugo-resources-
+      - name: Build
+        env:
+          HUGO_ENVIRONMENT: production
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Upload
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,81 @@
+{{ define "main" }}
+{{- $book := "#book" | relURL }}
+{{- $sizes := "(min-width: 1240px) 640px, (min-width: 1000px) 54vw, 100vw" }}
+<section class="container stack" style="padding-top:56px; padding-bottom:72px; gap:18px" aria-labelledby="page-h">
+  <p class="eyebrow">Services</p>
+  <h1 id="page-h" class="h1" style="max-width:16ch">Ways to work together</h1>
+  <p class="lede" style="line-height:1.6; max-width:58ch">Whether you're hosting a weekend event or just want great photos of your teammate, there's a session for that. Every event and session is a little different, so reach out and I'll put together a quote that fits.</p>
+</section>
+
+<section id="events" class="container split" style="padding-bottom:var(--section-y)" aria-labelledby="events-h">
+  <div class="service__photo">{{ partial "picture.html" (dict "name" "dock-catch-pink-toy.jpg" "class" "photo photo--lg" "sizes" $sizes) }}</div>
+  <div class="service__text">
+    <p class="pill">For event hosts and clubs</p>
+    <h2 id="events-h" class="h2">Event &amp; trial coverage</h2>
+    <p class="body-text">I photograph the action at your dock diving, FastCAT or other dog sports event, then post an event gallery where every handler can find their dog's photos.</p>
+    <ul>
+      <li>Action shots of the dogs competing</li>
+      <li>An online event gallery on Pixieset</li>
+      <li>Your event listed on my Event galleries page, so handlers know where to look</li>
+    </ul>
+    <a class="btn btn--primary btn--md self-start" href="{{ $book }}">Ask about your event</a>
+  </div>
+</section>
+
+<section class="bg-sand" aria-labelledby="sessions-h">
+  <div id="sessions" class="container section split split--reverse">
+    <div class="service__text">
+      <p class="pill pill--card">For dog and handler teams</p>
+      <h2 id="sessions-h" class="h2">Private action sessions</h2>
+      <p class="body-text">A one-on-one shoot built around your dog's sport, at your training field or a spot we pick together. Lots of action, plus a few calm moments too.</p>
+      <ul>
+        <li>Planned around the sport or skill your dog loves most</li>
+        <li>Breaks whenever your dog needs one</li>
+        <li>Your photos delivered in an online gallery</li>
+      </ul>
+      <a class="btn btn--primary btn--md self-start" href="{{ $book }}">Request a quote</a>
+    </div>
+    <div class="service__photo">{{ partial "picture.html" (dict "name" "services-private-action-session.jpg" "class" "photo photo--lg" "sizes" $sizes) }}</div>
+  </div>
+</section>
+
+<section id="portraits" class="container section split" aria-labelledby="portraits-h">
+  <div class="service__photo">{{ partial "picture.html" (dict "name" "portrait-luna-bows.jpg" "class" "photo photo--lg" "sizes" $sizes) }}</div>
+  <div class="service__text">
+    <p class="pill">For milestones, or just because</p>
+    <h2 id="portraits-h" class="h2">Portrait sessions</h2>
+    <p class="body-text">New titles, retirement, a brag ribbon, or just because. Polished portraits that show off your dog's personality.</p>
+    <ul>
+      <li>Bring the ribbons, titles or favorite toy</li>
+      <li>Room for photos of you and your dog together</li>
+      <li>Your photos delivered in an online gallery</li>
+    </ul>
+    <a class="btn btn--primary btn--md self-start" href="{{ $book }}">Request a quote</a>
+  </div>
+</section>
+
+<section class="bg-sand" aria-labelledby="how-h">
+  <div class="container section stack" style="gap:40px">
+    <h2 id="how-h" class="h2 h2--md">How it works</h2>
+    <ol class="steps grid grid--3">
+      <li class="card">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3 class="h3">Reach out</h3>
+        <p>Tell me about your dog, the sport, or the event you're hosting. I'll get back to you within a couple of days.</p>
+      </li>
+      <li class="card">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3 class="h3">Plan it together</h3>
+        <p>We settle the date, the location and what you'd love to capture, and I send you a quote.</p>
+      </li>
+      <li class="card">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3 class="h3">Shoot and share</h3>
+        <p>We have fun, then your photos arrive in an online gallery, perfect shots and goofy outtakes included.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{{ partial "cta-band.html" (dict "title" "Not sure which fits?" "text" "Send me a note about your dog and we'll figure it out together." "button" "Get in touch") }}
+{{ end }}

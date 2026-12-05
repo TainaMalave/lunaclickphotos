@@ -1,0 +1,5 @@
+{{- $mark := (resources.Get "brand/luna-mark.png").Resize "104x png" }}
+<div class="luna-badge">
+  <img src="{{ $mark.RelPermalink }}" alt="" width="52" height="{{ div $mark.Height 2 }}" loading="lazy">
+  <p>Luna<br><span>Resident model (and critic)</span></p>
+</div>

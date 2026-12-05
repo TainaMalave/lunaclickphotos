@@ -1,0 +1,7 @@
+.DS_Store
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Design handoff (reference only; kept locally, not part of the site)
+/lunaclick-website-handoff/

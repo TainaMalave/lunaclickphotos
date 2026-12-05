@@ -1,0 +1,42 @@
+{{- $f := site.Params.form }}
+<form class="inquiry" id="inquiry-form" action="{{ $f.endpoint }}" method="post" novalidate
+      data-inquiry data-endpoint="{{ $f.endpoint }}" data-email="{{ site.Params.email }}" aria-labelledby="book-h">
+  <input type="hidden" name="_subject" value="New inquiry from lunaclickphotos.com">
+
+  <div class="field">
+    <label for="f-name">Your name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+    <p class="field-error" id="f-name-err" hidden></p>
+  </div>
+  <div class="field">
+    <label for="f-email">Email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+    <p class="field-error" id="f-email-err" hidden></p>
+  </div>
+  <div class="field">
+    <label for="f-dog">Dog's name <span class="optional">(optional)</span></label>
+    <input id="f-dog" name="dog" type="text" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="f-service">What are you looking for?</label>
+    <select id="f-service" name="service">
+      <option>Private action session</option>
+      <option>Portrait session</option>
+      <option>Event &amp; trial coverage</option>
+    </select>
+  </div>
+  <div class="field field--full">
+    <label for="f-message">Tell me about your dog and the sport</label>
+    <textarea id="f-message" name="message" rows="4" required aria-describedby="f-message-err"></textarea>
+    <p class="field-error" id="f-message-err" hidden></p>
+  </div>
+
+  {{- /* Spam trap: hidden from people, bots fill it in. */}}
+  <div class="hp" aria-hidden="true">
+    <label for="f-hp">Leave this field empty</label>
+    <input id="f-hp" name="{{ $f.honeypot | default "_gotcha" }}" type="text" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div class="form-status inquiry__full" role="status" aria-live="polite" data-status></div>
+  <button type="submit" class="btn btn--primary inquiry__submit">Send inquiry</button>
+</form>

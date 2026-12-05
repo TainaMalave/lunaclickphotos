@@ -1,0 +1,14 @@
+{{- /* Markdown images: ![alt](file.jpg "optional caption") → responsive figure */ -}}
+{{- $img := partial "find-image.html" (dict "page" .Page "name" .Destination) -}}
+<figure>
+{{- if $img }}
+  {{ partial "picture.html" (dict "page" .Page "name" .Destination "alt" .PlainText "sizes" "(min-width: 760px) 656px, calc(100vw - 40px)") }}
+{{- else }}
+  {{- warnf "%s: image %q not found" .Page.File.Path .Destination }}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end }}
+{{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+{{- end }}
+</figure>
+{{- /* */ -}}

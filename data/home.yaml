@@ -1,0 +1,15 @@
+# Home page photos. File names refer to assets/images/ (alt text comes from photos.yaml).
+
+# The big rotating photo under the headline. Add or reorder files to change the slides.
+slideshow:
+  - dock-catch-pink-toy.jpg
+  - fastcat-puppy-lure.jpg
+
+# "Recent favorites" grid, in order. Six fills two rows of three.
+favorites:
+  - dock-chocolate-lab-leap.jpg
+  - fastcat-shepherd-bunny.jpg
+  - portrait-luna-bows.jpg
+  - dock-swim-bumper.jpg
+  - fastcat-puppy-closing-in.jpg
+  - portrait-lab-candy-cane.jpg

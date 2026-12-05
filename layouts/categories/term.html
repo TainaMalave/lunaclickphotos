@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $pager := .Paginate .Pages }}
+<section class="container stack" style="padding-top:56px; padding-bottom:40px; gap:28px" aria-labelledby="page-h">
+  <div class="stack" style="gap:14px; max-width:760px">
+    <p class="eyebrow">The LunaClick blog</p>
+    <h1 id="page-h" class="h1">{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+  {{ partial "category-chips.html" . }}
+</section>
+
+{{- if $pager.Pages }}
+{{ partial "post-grid.html" (dict "items" $pager.Pages "pager" $pager) }}
+{{- else }}
+<section class="container stack" style="padding-bottom:96px; gap:20px">
+  <p class="body-text">No posts here yet. They're on the way!</p>
+  <a class="btn btn--outline self-start" href="{{ "blog/" | relURL }}">See all posts</a>
+</section>
+{{- end }}
+
+{{ partial "cta-band.html" (dict "title" "Want your dog on the blog next?" "text" "Book an action or portrait session and let's make some frames worth bragging about.") }}
+{{ end }}

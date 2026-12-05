@@ -1,0 +1,112 @@
+baseURL = "https://lunaclickphotos.com/"
+locale = "en-US"
+title = "LunaClick Photos"
+# Event dates are compared in Taina's time zone, so an event stays listed
+# until the end of its last day in New York.
+timeZone = "America/New_York"
+enableRobotsTXT = true
+# "taxonomy" is the list of all categories (not designed); category pages themselves stay on.
+disableKinds = ["taxonomy"]
+
+[taxonomies]
+  category = "categories"
+
+[permalinks]
+  [permalinks.page]
+    blog = "/blog/:contentbasename/"
+  [permalinks.term]
+    categories = "/blog/category/:slug/"
+
+[pagination]
+  # Page 1 of the blog shows 1 featured post + 9 in the grid.
+  pagerSize = 10
+
+[markup.goldmark.parser]
+  # Lets a photo on its own line become a <figure> with a caption.
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true
+
+[imaging]
+  resampleFilter = "Lanczos"
+  bgColor = "#F7F1E3"
+  [imaging.webp]
+    quality = 78
+  [imaging.jpeg]
+    quality = 82
+
+[related]
+  includeNewer = true
+  threshold = 0
+  toLower = true
+  [[related.indices]]
+    name = "categories"
+    weight = 100
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[params]
+  description = "Dog sports and portrait photography in the Hudson Valley, NY. Dock diving, FastCAT and portrait sessions by Taina of LunaClick Photos."
+  email = "taina@lunaclickphotos.com"
+  instagram = "https://www.instagram.com/lunaclickphotos/"
+  instagramHandle = "@lunaclickphotos"
+  location = "Hudson Valley, NY"
+  galleries = "https://lunaclickphotos.pixieset.com/"
+  booking = "https://lunaclickphotos.pixieset.com/booking/"
+  cmk9 = "https://www.catskillmountaink9.com"
+
+  [params.form]
+    # Paste your form service's endpoint here to switch the inquiry form on,
+    # e.g. "https://formspree.io/f/abcdwxyz". Leave it empty until then.
+    endpoint = ""
+    # Name of the hidden spam-trap field. "_gotcha" is Formspree's; Web3Forms uses "botcheck".
+    honeypot = "_gotcha"
+
+[menus]
+  [[menus.main]]
+    identifier = "portfolio"
+    name = "Portfolio"
+    pageRef = "/portfolio"
+    weight = 10
+  [[menus.main]]
+    identifier = "services"
+    name = "Services"
+    pageRef = "/services"
+    weight = 20
+  [[menus.main]]
+    identifier = "events"
+    name = "Event galleries"
+    pageRef = "/events"
+    weight = 30
+  [[menus.main]]
+    identifier = "blog"
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 40
+  [[menus.main]]
+    identifier = "about"
+    name = "About"
+    pageRef = "/about"
+    weight = 50
+
+  [[menus.footer]]
+    identifier = "portfolio"
+    name = "Portfolio"
+    pageRef = "/portfolio"
+    weight = 10
+  [[menus.footer]]
+    identifier = "services"
+    name = "Services"
+    pageRef = "/services"
+    weight = 20
+  [[menus.footer]]
+    identifier = "events"
+    name = "Event galleries"
+    pageRef = "/events"
+    weight = 30
+  [[menus.footer]]
+    identifier = "blog"
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 40

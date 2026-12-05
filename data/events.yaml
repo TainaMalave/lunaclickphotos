@@ -1,0 +1,56 @@
+# "Where I'll be next" on the Event galleries page.
+#
+#   when:     the date as it should read on the page ("Dec 6", "May 15–16", "February")
+#   ends:     the last day of the event, YYYY-MM-DD. The event drops off the page
+#             after this day is over (New York time). It also decides the year heading.
+#             For a month with no date yet, use the last day of that month.
+#   name / location: shown in the row
+#   tag:      the sport ("Dock Diving", "FastCAT"…). Anything that isn't a sporting
+#             event is "Portraits".
+#   link:     optional. Leave it out to get the usual link automatically:
+#               Portraits → "Book a spot" (Pixieset booking)
+#               CMK9 events → "Event details" (CMK9 website)
+#             Or set your own:  link: { label: "Event details", url: "https://…" }
+#             Or none at all:   link: none
+
+- when: Dec 6
+  ends: "2026-12-06"
+  name: Pictures with Santa
+  location: Catskill Mountain K9 Sports (CMK9)
+  tag: Portraits
+
+- when: February
+  ends: "2027-02-28"
+  name: Valentine's Day photos
+  location: Date and location to be announced
+  tag: Portraits
+
+- when: May 15–16
+  ends: "2027-05-16"
+  name: May the Dock Be With You
+  location: Catskill Mountain K9 Sports (CMK9)
+  tag: Dock Diving
+
+- when: June 12–13
+  ends: "2027-06-13"
+  name: Summer Lovin'
+  location: Catskill Mountain K9 Sports (CMK9)
+  tag: Dock Diving
+
+- when: July 9–11
+  ends: "2027-07-11"
+  name: Super Retriever Series Crown Championship Qualifier
+  location: Catskill Mountain K9 Sports (CMK9)
+  tag: Dock Diving
+
+- when: Aug 7–8
+  ends: "2027-08-08"
+  name: Mid Summer in the Mountains
+  location: Catskill Mountain K9 Sports (CMK9)
+  tag: Dock Diving
+
+- when: Sept 11–12
+  ends: "2027-09-12"
+  name: Something special, to be announced!
+  location: Catskill Mountain K9 Sports (CMK9)
+  tag: Dock Diving

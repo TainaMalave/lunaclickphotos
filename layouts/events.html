@@ -1,0 +1,107 @@
+{{ define "main" }}
+{{- $pixieset := site.Params.galleries }}
+<section class="container" style="padding-top:56px; padding-bottom:72px" aria-labelledby="page-h">
+  <div class="section-head" style="gap:28px 48px">
+    <div class="stack" style="flex:1 1 560px; min-width:0; gap:16px">
+      <h1 id="page-h" class="h1">Event galleries</h1>
+      <p class="lede" style="line-height:1.6; max-width:52ch">Shot at an event? Your photos are waiting. Here's how to find them, plus where I'll be next.</p>
+    </div>
+    <a class="btn btn--primary" href="{{ $pixieset }}">Browse all galleries</a>
+  </div>
+</section>
+
+<section class="bg-sand" aria-labelledby="steps-h">
+  <div class="container stack" style="padding-block:88px; gap:36px">
+    <h2 id="steps-h" class="h2 h2--sm">Find your photos in three steps</h2>
+    <ol class="steps grid grid--3">
+      <li class="card" style="padding:30px">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3 class="h3" style="font-size:23px">Open my galleries</h3>
+        <p>All event galleries live on <a class="inline-link" href="{{ $pixieset }}">Pixieset</a>.</p>
+      </li>
+      <li class="card" style="padding:30px">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3 class="h3" style="font-size:23px">Find your event</h3>
+        <p>Look for the event name and date you competed.</p>
+      </li>
+      <li class="card" style="padding:30px">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3 class="h3" style="font-size:23px">Spot your dog</h3>
+        <p>Browse the gallery for your dog's shots, goofy outtakes included.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{{- /* Recent galleries: newest 3 */}}
+{{- $galleries := sort hugo.Data.galleries "date" "desc" }}
+<section class="container stack" style="padding-top:96px; padding-bottom:48px; gap:36px" aria-labelledby="recent-h">
+  <div class="section-head">
+    <h2 id="recent-h" class="h2 h2--sm">Recent galleries</h2>
+    <a class="text-link" href="{{ $pixieset }}">See every gallery</a>
+  </div>
+  <div class="grid grid--3" style="--min:340px">
+    {{- range first 3 $galleries }}
+    <a class="link-card" href="{{ .url }}">
+      {{ partial "picture.html" (dict "name" .cover "alt" "" "sizes" "(min-width: 1100px) 380px, (min-width: 760px) 50vw, 100vw") }}
+      <div class="link-card__body">
+        <p class="eyebrow eyebrow--sm">{{ .tag }}</p>
+        <h3 class="h3 link-card__title">{{ .title }}</h3>
+        <p class="meta"><time datetime="{{ .date }}">{{ (time.AsTime .date).Format "January 2, 2006" }}</time></p>
+      </div>
+    </a>
+    {{- end }}
+  </div>
+</section>
+
+{{- /* Upcoming events: drop events whose last day is over (New York time). */}}
+{{- $upcoming := slice }}
+{{- range hugo.Data.events }}
+  {{- $ends := time.AsTime .ends "America/New_York" }}
+  {{- if now.Before ($ends.AddDate 0 0 1) }}
+    {{- $upcoming = $upcoming | append (merge . (dict "endsT" $ends "year" $ends.Year)) }}
+  {{- end }}
+{{- end }}
+{{- $upcoming = sort $upcoming "endsT" }}
+<section class="container stack" style="padding-top:48px; padding-bottom:104px; gap:28px" aria-labelledby="next-h">
+  <h2 id="next-h" class="h2 h2--sm">Where I'll be next</h2>
+  {{- with $upcoming }}
+    {{- $years := slice }}{{ range . }}{{ $years = $years | append .year }}{{ end }}
+    {{- range uniq $years }}
+      {{- $year := . }}
+  <div class="ev-year">
+    <h3>{{ $year }}</h3>
+    <ul class="ev-list">
+      {{- range where $upcoming "year" $year }}
+        {{- $label := "" }}{{ $url := "" }}
+        {{- if reflect.IsMap .link }}{{ $label = .link.label }}{{ $url = .link.url }}
+        {{- else if eq .link "none" }}
+        {{- else if eq .tag "Portraits" }}{{ $label = "Book a spot" }}{{ $url = site.Params.booking }}
+        {{- else if in .location "CMK9" }}{{ $label = "Event details" }}{{ $url = site.Params.cmk9 }}
+        {{- end }}
+      <li class="ev-row">
+        <p class="ev-row__date">{{ .when }}</p>
+        <div class="ev-row__name">
+          <strong>{{ .name }}</strong>
+          <span>{{ .location }}</span>
+        </div>
+        {{ with .tag }}<p class="pill">{{ . }}</p>{{ else }}<span></span>{{ end }}
+        {{- if $url }}
+          {{- $aria := cond (eq $label "Book a spot") (printf "Book a spot for %s" .name) (printf "%s for %s" $label .name) }}
+          {{- if eq $url site.Params.cmk9 }}{{ $aria = printf "%s at catskillmountaink9.com" $aria }}{{ end }}
+        <a class="ev-row__link" href="{{ $url }}" aria-label="{{ $aria }}">{{ $label }}</a>
+        {{- else }}
+        <span></span>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+    {{- end }}
+  {{- else }}
+  <p class="body-text">New dates are on the way. Check back soon, or follow <a class="inline-link" href="{{ site.Params.instagram }}">{{ site.Params.instagramHandle }}</a> for announcements.</p>
+  {{- end }}
+</section>
+
+{{ partial "cta-band.html" (dict "title" "Hosting an event?" "text" "Let's talk about covering it, so every handler goes home with great photos." "button" "Get in touch" "secondary" (dict "label" "About event coverage" "href" ("services/#events" | relURL))) }}
+{{ end }}

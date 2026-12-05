@@ -1,0 +1,17 @@
+{{- /* Plum call-to-action band. dict: title, text, button (label), href (default /#book), secondary (dict label href) */ -}}
+<section class="band on-plum" aria-labelledby="{{ .id | default "cta-h" }}">
+  <div class="container band__inner">
+    <div class="band__text">
+      {{- $mark := (resources.Get "brand/luna-mark.png").Resize "168x png" }}
+      <img class="band__mark" src="{{ $mark.RelPermalink }}" alt="" width="84" height="{{ div $mark.Height 2 }}" loading="lazy">
+      <div>
+        <h2 class="band__title" id="{{ .id | default "cta-h" }}">{{ .title }}</h2>
+        <p class="band__copy">{{ .text }}</p>
+      </div>
+    </div>
+    <div class="band__actions">
+      {{- with .secondary }}<a class="text-link text-link--on-plum" href="{{ .href }}">{{ .label }}</a>{{ end }}
+      <a class="btn btn--on-plum" href="{{ .href | default ("#book" | relURL) }}">{{ .button | default "Book a session" }}</a>
+    </div>
+  </div>
+</section>

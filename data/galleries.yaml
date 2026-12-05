@@ -1,0 +1,20 @@
+# Recent event galleries on Pixieset. The Event galleries page shows the 3 newest
+# (sorted by date automatically). Covers live in assets/images/.
+
+- title: "CMK9 Fun Run: November"
+  date: "2026-11-29"
+  tag: Fun run
+  url: https://lunaclickphotos.pixieset.com/cmk9turkeytrotfunrun/
+  cover: gallery-cover-cmk9-fun-run-november.jpg
+
+- title: "Bleu's K9 Rescue Fun Run"
+  date: "2026-10-25"
+  tag: Fun run
+  url: https://lunaclickphotos.pixieset.com/bk9funrun/
+  cover: gallery-cover-bleus-k9-fun-run.jpg
+
+- title: "CMK9 Yappy Howloween"
+  date: "2026-10-03"
+  tag: Dock Diving
+  url: https://lunaclickphotos.pixieset.com/cmk9yappyhowloween/
+  cover: gallery-cover-cmk9-yappy-howloween.jpg

@@ -1,0 +1,37 @@
+{{ define "main" }}
+<section class="container split" style="padding-top:48px; padding-bottom:88px; gap:48px 64px" aria-labelledby="page-h">
+  <div class="stack" style="flex:1 1 400px; gap:22px">
+    <p class="eyebrow">About</p>
+    <h1 id="page-h" class="h1">Hi, I'm Taina, and that's Luna.</h1>
+    <p class="lede" style="line-height:1.6">I'm a dog sports photographer in the Hudson Valley, NY, and Luna is my very opinionated corgi, favorite model, and the inspiration behind LunaClick Photos.</p>
+  </div>
+  <figure class="badge-wrap" style="flex:1.4 1 520px">
+    {{ partial "picture.html" (dict "name" "about-taina-and-luna.jpg" "class" "photo photo--lg" "eager" true "sizes" "(min-width: 1240px) 680px, (min-width: 1000px) 56vw, 100vw") }}
+    {{ partial "luna-badge.html" . }}
+  </figure>
+</section>
+
+<section class="bg-sand" aria-labelledby="story-h">
+  <div class="container section">
+    <div class="story">
+      <h2 id="story-h" class="h2 h2--md" style="margin-bottom:6px">How LunaClick started</h2>
+      {{ .Content }}
+    </div>
+  </div>
+</section>
+
+<section class="container section stack" style="gap:40px" aria-labelledby="facts-h">
+  <h2 id="facts-h" class="h2 h2--md">Fun facts about the photographer</h2>
+  <div class="grid grid--3" style="--min:300px; --gap:20px">
+    {{- range hugo.Data.funfacts }}
+    <div class="card card--fact">
+      <div class="icon-tile icon-tile--sm">{{ partial "icon.html" .icon }}</div>
+      <h3 class="h3">{{ .title }}</h3>
+      <p>{{ .text }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{ partial "cta-band.html" (dict "title" "Let's catch your dog's best moment." "text" "Tell me about your dog and what you have in mind.") }}
+{{ end }}

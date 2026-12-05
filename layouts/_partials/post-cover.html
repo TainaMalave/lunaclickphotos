@@ -1,0 +1,6 @@
+{{- /* Cover photo for a post, or a placeholder. dict: page, sizes, class, eager */ -}}
+{{- with .page.Params.cover -}}
+{{- partial "picture.html" (dict "page" $.page "name" . "alt" ($.page.Params.coverAlt | default "") "sizes" $.sizes "class" ($.class | default "photo") "eager" $.eager) -}}
+{{- else -}}
+<div class="placeholder {{ .class }}" aria-hidden="true">Cover photo coming soon</div>
+{{- end -}}

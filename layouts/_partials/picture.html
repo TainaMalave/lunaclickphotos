@@ -1,0 +1,27 @@
+{{- /*
+  Responsive photo. Params (dict):
+    name    file name (page folder or assets/images/)  [required]
+    page    the current page (to find images in a post's folder)
+    alt     alt text; defaults to data/photos.yaml. Pass "" for decorative images.
+    sizes   the sizes attribute (default: full container width)
+    class   CSS classes (default "photo")
+    eager   true for above-the-fold images
+    attrs   extra attributes string (e.g. aria-hidden)
+*/ -}}
+{{- $img := partial "find-image.html" (dict "page" .page "name" .name) -}}
+{{- if not $img -}}{{- errorf "Image not found: %q (looked in the page folder and assets/images/)" .name -}}{{- end -}}
+{{- $meta := index hugo.Data.photos .name | default dict -}}
+{{- $alt := cond (isset . "alt") .alt $meta.alt -}}
+{{- if eq $alt nil -}}{{- warnf "No alt text for %q. Add it to data/photos.yaml." .name -}}{{- $alt = "" -}}{{- end -}}
+{{- $sizes := .sizes | default "(min-width: 1240px) 1176px, calc(100vw - 40px)" -}}
+{{- $srcset := slice -}}
+{{- $fallback := "" -}}
+{{- range slice 480 800 1200 1600 2000 -}}
+  {{- if le . $img.Width -}}
+    {{- $r := $img.Resize (printf "%dx webp" .) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+    {{- if or (eq . 1200) (not $fallback) -}}{{- $fallback = $r -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" class="{{ .class | default "photo" }}"{{ with $meta.position }} style="object-position: {{ . | safeCSS }}"{{ end }}{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async"{{ with .attrs }} {{ . | safeHTMLAttr }}{{ end }}>
+{{- /**/ -}}

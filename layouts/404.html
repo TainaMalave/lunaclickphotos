@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="container section stack not-found" aria-labelledby="page-h">
+  {{- $mark := (resources.Get "brand/luna-mark.png").Resize "240x png" }}
+  <img src="{{ $mark.RelPermalink }}" alt="" width="120" height="{{ div $mark.Height 2 }}">
+  <h1 id="page-h" class="h1">Luna couldn't find that page.</h1>
+  <p class="lede">It may have moved, or the link has a typo. Try one of these instead:</p>
+  <div class="hero__actions">
+    <a class="btn btn--primary" href="{{ "" | relURL }}">Go to the home page</a>
+    <a class="text-link" href="{{ "events/" | relURL }}">Find your event gallery</a>
+  </div>
+</section>
+{{ end }}

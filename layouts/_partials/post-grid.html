@@ -1,0 +1,19 @@
+{{- /* dict: items, pager */ -}}
+{{- if or .items .pager.HasNext .pager.HasPrev }}
+<section class="container stack" style="padding-bottom:96px; gap:48px" aria-labelledby="posts-h">
+  <h2 id="posts-h" class="visually-hidden">Posts</h2>
+  {{- with .items }}
+  <div class="grid grid--3" style="--min:340px; --gap:40px 28px">
+    {{- range . }}
+    {{ partial "post-card.html" (dict "page" . "style" "tile") }}
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- if or .pager.HasNext .pager.HasPrev }}
+  <nav class="pagination" aria-label="More posts">
+    {{- with .pager.Prev }}<a class="btn btn--outline" href="{{ .URL }}">Newer posts</a>{{ end }}
+    {{- with .pager.Next }}<a class="btn btn--outline" href="{{ .URL }}">Load more posts</a>{{ end }}
+  </nav>
+  {{- end }}
+</section>
+{{- end }}

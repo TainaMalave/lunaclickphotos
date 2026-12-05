@@ -1,0 +1,12 @@
+{{- $page := . }}
+{{- $blog := site.GetPage "/blog" }}
+<nav aria-label="Blog categories">
+  <ul class="chips">
+    <li><a class="chip" href="{{ $blog.RelPermalink }}"{{ if $page.Eq $blog }} aria-current="page"{{ end }}>All posts</a></li>
+    {{- with site.GetPage "/categories" }}
+      {{- range .Pages.ByWeight }}
+    <li><a class="chip" href="{{ .RelPermalink }}"{{ if $page.Eq . }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+      {{- end }}
+    {{- end }}
+  </ul>
+</nav>

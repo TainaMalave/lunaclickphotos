@@ -1,0 +1,138 @@
+{{ define "main" }}
+{{- $galleries := site.Params.galleries }}
+
+<!-- Hero -->
+<section class="container hero" aria-labelledby="hero-h">
+  <div class="hero__text">
+    <h1 id="hero-h" class="h1 h1--hero">Every leap, splash and sprint, caught mid-air.</h1>
+    <p class="lede">Action photos of dogs doing what they love most, from dock dives to FastCAT sprints. Crisp, joyful shots you'll want on your wall.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#book">Book a session</a>
+      <a class="text-link" href="{{ $galleries }}">Find your event gallery</a>
+    </div>
+  </div>
+
+  {{- $slides := hugo.Data.home.slideshow }}
+  <div class="slideshow" role="region" aria-roledescription="carousel" aria-label="Featured photos" data-slideshow data-interval="5000">
+    {{- range $i, $name := $slides }}
+      {{- $attrs := cond (eq $i 0) `data-slide` `data-slide aria-hidden="true"` }}
+      {{ partial "picture.html" (dict "name" $name "class" (cond (eq $i 0) "slideshow__slide is-active" "slideshow__slide") "eager" (eq $i 0) "attrs" $attrs) }}
+    {{- end }}
+    {{- if gt (len $slides) 1 }}
+    <div class="slideshow__controls js-only">
+      {{- range $i, $_ := $slides }}
+      <button type="button" class="slideshow__dot" data-dot="{{ $i }}" aria-label="Show photo {{ add $i 1 }}" aria-current="{{ cond (eq $i 0) "true" "false" }}"><span aria-hidden="true"></span></button>
+      {{- end }}
+      <button type="button" class="slideshow__toggle" data-toggle aria-label="Pause slideshow">
+        <svg class="icon-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+        <svg class="icon-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      </button>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<!-- Event gallery band -->
+<section class="band on-plum" aria-labelledby="gal-h">
+  <div class="container band__inner band__inner--tight">
+    <div class="stack" style="gap:10px; flex:1 1 480px; min-width:0">
+      <h2 id="gal-h" class="band__title" style="font-size:clamp(28px,3vw,36px)">Shot at a trial or event?</h2>
+      <p class="band__copy" style="max-width:52ch">Your photos are waiting in your event gallery. Look up the event by name or date to browse and download your dog's shots.</p>
+    </div>
+    <a class="btn btn--on-plum" href="{{ $galleries }}">Find your gallery</a>
+  </div>
+</section>
+
+<!-- Recent favorites -->
+<section id="portfolio" class="container section stack" style="gap:40px; padding-top:104px" aria-labelledby="fav-h">
+  <div class="section-head">
+    <div class="section-head__text">
+      <h2 id="fav-h" class="h2">Recent favorites</h2>
+      <p class="muted" style="font-size:18px">A few frames from the field and the ring.</p>
+    </div>
+    <a class="text-link" href="{{ "portfolio/" | relURL }}">View the full portfolio</a>
+  </div>
+  <div class="grid grid--3 photo-grid">
+    {{- range hugo.Data.home.favorites }}
+    {{ partial "picture.html" (dict "name" . "sizes" "(min-width: 1100px) 380px, (min-width: 760px) 50vw, 100vw") }}
+    {{- end }}
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="bg-sand" aria-labelledby="svc-h">
+  <div class="container section stack" style="gap:40px">
+    <div class="section-head__text" style="max-width:640px">
+      <h2 id="svc-h" class="h2">Ways to work together</h2>
+      <p class="body-text" style="line-height:1.55">Whether you're running a weekend trial or just want great photos of your teammate, there's a session for that.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card card--service">
+        <div class="icon-tile">{{ partial "icon.html" "flag" }}</div>
+        <h3 class="h3">Event &amp; trial coverage</h3>
+        <p>I photograph the runs at your trial or competition, then post an event gallery where every handler can find their dog's photos. Hosting an event? Let's talk coverage.</p>
+        <a class="text-link self-start" href="#book">Ask about your event</a>
+      </article>
+      <article class="card card--service">
+        <div class="icon-tile">{{ partial "icon.html" "bolt" }}</div>
+        <h3 class="h3">Private action sessions</h3>
+        <p>A one-on-one shoot built around your dog's sport, at your training field or a spot we pick together. Lots of action, plus a few calm moments too.</p>
+        <a class="text-link self-start" href="#book">Book a session</a>
+      </article>
+      <article class="card card--service">
+        <div class="icon-tile">{{ partial "icon.html" "award" }}</div>
+        <h3 class="h3">Portrait sessions</h3>
+        <p>New titles, retirement, a brag ribbon, or just because. Polished portraits that show off your dog's personality.</p>
+        <a class="text-link self-start" href="#book">Book a portrait</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- About teaser -->
+<section id="about" class="container section split" style="gap:56px 72px; padding-block:104px" aria-labelledby="about-h">
+  <div class="badge-wrap" style="flex:1 1 420px; min-width:0">
+    {{ partial "picture.html" (dict "name" "about-taina-and-luna.jpg" "class" "photo photo--lg" "sizes" "(min-width: 1240px) 560px, (min-width: 960px) 46vw, 100vw") }}
+    {{ partial "luna-badge.html" . }}
+  </div>
+  <div class="stack" style="flex:1 1 460px; min-width:0; gap:20px">
+    <p class="eyebrow">Meet the namesake</p>
+    <h2 id="about-h" class="h2">Hi, I'm Taina. That's Luna.</h2>
+    <p class="body-text">I've been into photography on and off my whole life, but when Luna came home in 2022, taking pictures of her sparked my love for it all over again. She's a very opinionated corgi, my favorite model, and the whole reason LunaClick Photos exists. In May 2025 I went to my first dock diving event at CMK9, and I've been showing up with my camera ever since.</p>
+    <p class="body-text">Dock diving and FastCAT are my favorites to shoot. When you open your gallery, I hope you fall in love with that one perfect shot, and laugh at the goofy outtakes of your dog's funniest faces.</p>
+    <a class="btn btn--outline self-start" href="{{ "about/" | relURL }}">More about me</a>
+  </div>
+</section>
+
+<!-- From the blog -->
+{{- $posts := first 3 (where site.RegularPages "Section" "blog") }}
+{{- with $posts }}
+<section class="bg-sand" aria-labelledby="blog-h">
+  <div class="container section stack" style="gap:40px">
+    <div class="section-head">
+      <h2 id="blog-h" class="h2">From the blog</h2>
+      <a class="text-link" href="{{ "blog/" | relURL }}">Read the blog</a>
+    </div>
+    <div class="grid grid--3">
+      {{- range . }}
+      {{ partial "post-card.html" (dict "page" . "style" "card") }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<!-- Book / inquire -->
+<section id="book" class="container section book" style="padding-block:104px" aria-labelledby="book-h">
+  <div class="book__intro">
+    <h2 id="book-h" class="h2">Let's catch your dog's best moment.</h2>
+    <p class="body-text" style="line-height:1.6">Tell me about your dog and what you have in mind. I'll get back to you within a couple of days.</p>
+    <div class="contact-list">
+      <p><strong>Email</strong> · <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      <p><strong>Instagram</strong> · <a href="{{ site.Params.instagram }}">{{ site.Params.instagramHandle }}</a></p>
+      <p><strong>Based in</strong> · {{ site.Params.location }}</p>
+    </div>
+  </div>
+  {{ partial "inquiry-form.html" . }}
+</section>
+{{ end }}

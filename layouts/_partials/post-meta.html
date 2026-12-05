@@ -1,0 +1,6 @@
+{{- /* Returns dict: category (term page or nil), label (singular), date, minutes */ -}}
+{{- $cat := "" -}}
+{{- with .Params.categories -}}{{- $cat = site.GetPage (printf "/categories/%s" (index . 0 | urlize)) -}}{{- end -}}
+{{- $label := "" -}}
+{{- with $cat -}}{{- $label = .Params.singular | default .Title -}}{{- else -}}{{- with $.Params.categories -}}{{- $label = index . 0 -}}{{- end -}}{{- end -}}
+{{- return dict "category" $cat "label" $label "date" (.Date.Format "January 2, 2006") "minutes" (int (math.Max 1 .ReadingTime)) -}}
