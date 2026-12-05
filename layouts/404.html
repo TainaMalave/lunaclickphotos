@@ -1,11 +1,20 @@
 {{ define "main" }}
-<section class="container section stack not-found" aria-labelledby="page-h">
-  {{- $mark := (resources.Get "brand/luna-mark.png").Resize "240x png" }}
-  <img src="{{ $mark.RelPermalink }}" alt="" width="120" height="{{ div $mark.Height 2 }}">
-  <h1 id="page-h" class="h1">Luna couldn't find that page.</h1>
-  <p class="lede">It may have moved, or the link has a typo. Try one of these instead:</p>
-  <div class="hero__actions">
-    <a class="btn btn--primary" href="{{ "" | relURL }}">Go to the home page</a>
+<section class="container not-found" aria-labelledby="page-h">
+  {{- /* "4 [Luna] 4": decorative, the eyebrow below says "Error 404" in words. */}}
+  {{- $mark := (resources.Get "brand/luna-mark.png").Resize "340x webp" }}
+  <div class="not-found__art" aria-hidden="true">
+    <span class="not-found__four">4</span>
+    <img src="{{ $mark.RelPermalink }}" alt="" width="{{ div $mark.Width 2 }}" height="{{ div $mark.Height 2 }}">
+    <span class="not-found__four">4</span>
+  </div>
+
+  <p class="eyebrow">Error 404 · Page not found</p>
+  <h1 id="page-h" class="h1">This page ran off the course.</h1>
+  <p class="lede">The page you're looking for has moved or doesn't exist. Even Luna couldn't sniff it out.</p>
+
+  <div class="hero__actions not-found__actions">
+    <a class="btn btn--primary" href="{{ "" | relURL }}">Back to home</a>
+    <a class="text-link" href="{{ "portfolio/" | relURL }}">Browse the portfolio</a>
     <a class="text-link" href="{{ "events/" | relURL }}">Find your event gallery</a>
   </div>
 </section>

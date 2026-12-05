@@ -9,6 +9,9 @@
 {{- $desc := .Description | default .Params.excerpt | default site.Params.description }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 <meta name="theme-color" content="#F7F1E3">
 
