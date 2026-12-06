@@ -2,12 +2,15 @@
 {{- $posts := where site.RegularPages "Section" "blog" }}
 {{- $pager := .Paginate $posts }}
 {{- $items := $pager.Pages }}
-<section class="container stack" style="padding-top:56px; padding-bottom:40px; gap:28px" aria-labelledby="page-h">
+<section class="container stack" style="padding-top:56px; padding-bottom:{{ if $posts }}40px{{ else }}clamp(64px, 9vw, 128px){{ end }}; gap:28px" aria-labelledby="page-h">
   <div class="stack" style="gap:14px; max-width:760px">
+    {{- if not $posts }}<p class="eyebrow">Coming soon</p>{{ end }}
     <h1 id="page-h" class="h1">{{ .Title }}</h1>
-    <p class="lede">Event recaps, session tips, and the dogs I get to photograph.</p>
+    <p class="lede">Event recaps, session tips, and the dogs I get to photograph.{{ if not $posts }} The first posts are on the way.{{ end }}</p>
   </div>
-  {{ partial "category-chips.html" . }}
+  {{- with $posts }}
+  {{ partial "category-chips.html" $ }}
+  {{- end }}
 </section>
 
 {{- if and (eq $pager.PageNumber 1) (gt (len $items) 0) }}

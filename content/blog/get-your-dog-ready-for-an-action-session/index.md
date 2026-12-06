@@ -1,6 +1,8 @@
 ---
 title: How to get your dog ready for an action session
 date: 2026-12-05
+# Hidden from the live site until this is removed (or set to false).
+draft: true
 categories: ["Session tips"]
 excerpt: "A little prep goes a long way. What to practice, what to pack, and how to keep your dog fresh for the big moments."
 # Cover photo: a file in this post's folder, or any file in assets/images/.

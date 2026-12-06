@@ -106,8 +106,8 @@
 
 <!-- From the blog -->
 {{- $posts := first 3 (where site.RegularPages "Section" "blog") }}
-{{- with $posts }}
 <section class="bg-sand" aria-labelledby="blog-h">
+  {{- with $posts }}
   <div class="container section stack" style="gap:40px">
     <div class="section-head">
       <h2 id="blog-h" class="h2">From the blog</h2>
@@ -119,8 +119,15 @@
       {{- end }}
     </div>
   </div>
+  {{- else }}
+  {{- /* No published posts yet. */}}
+  <div class="container section stack" style="gap:16px">
+    <p class="eyebrow">Coming soon</p>
+    <h2 id="blog-h" class="h2">From the blog</h2>
+    <p class="body-text" style="max-width:34em">Event recaps, session tips, and stories about the dogs I get to photograph. The first posts are on the way.</p>
+  </div>
+  {{- end }}
 </section>
-{{- end }}
 
 <!-- Book / inquire -->
 <section id="book" class="container section book" style="padding-block:104px" aria-labelledby="book-h">
