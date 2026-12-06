@@ -27,7 +27,7 @@
         {{- $alt := (index hugo.Data.photos . | default dict).alt }}
       <a class="photo-link" href="{{ $large.RelPermalink }}" data-lightbox data-alt="{{ $alt }}">
         <span class="visually-hidden">View larger: </span>
-        {{- partial "picture.html" (dict "name" . "sizes" "(min-width: 1100px) 380px, (min-width: 760px) 50vw, 100vw") }}
+        {{- partial "picture.html" (dict "name" . "sizes" "(min-width: 1100px) 380px, (min-width: 580px) 50vw, 100vw") }}
       </a>
       {{- end }}
     </div>

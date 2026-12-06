@@ -234,7 +234,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--placeholder);
 }
 .photo--lg { border-radius: var(--r-photo-lg); }
-.photo-grid { --min: 340px; --gap: 20px; }
+/* Phones turned sideways (and open foldables): a 3:2 photo the full width of the
+   screen is taller than the screen, so stacked feature photos go wider instead. */
+@media (orientation: landscape) and (max-height: 700px) and (max-width: 1023px) {
+  .photo--lg, .hero .slideshow { aspect-ratio: 2 / 1; }
+}
+.photo-grid { --min: 260px; --gap: 20px; }
 .placeholder {
   background-color: var(--placeholder);
   background-image: repeating-linear-gradient(135deg, rgba(112, 63, 66, .07) 0 12px, transparent 12px 24px);
@@ -501,12 +506,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-radius: var(--r-photo-lg);
   padding: 40px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   box-shadow: var(--shadow-panel);
   align-self: flex-start;
 }
 @media (max-width: 560px) { .inquiry { padding: 24px; border-radius: var(--r-photo); } }
+/* Two columns once there's room, never three (three left "What are you looking for?" alone on its row). */
+@media (min-width: 600px) { .inquiry { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field--full, .inquiry__full { grid-column: 1 / -1; }
 .field label { font-weight: 600; font-size: 15px; }
