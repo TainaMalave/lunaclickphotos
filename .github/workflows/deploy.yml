@@ -51,7 +51,10 @@ jobs:
       - name: Build
         env:
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # Uses baseURL from hugo.toml (https://lunaclickphotos.com/). Don't take the
+        # address from configure-pages: until GitHub knows the custom domain it reports
+        # the github.io subfolder, and every stylesheet and photo link breaks.
+        run: hugo --gc --minify
       - name: Upload
         uses: actions/upload-pages-artifact@v3
         with:
