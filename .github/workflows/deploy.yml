@@ -1,19 +1,17 @@
 # Builds the Hugo site and publishes it to GitHub Pages.
 #
-# Automatic runs are switched OFF until hosting is decided: right now this only
-# runs when started by hand from the Actions tab. To turn on GitHub Pages:
-#   1. Repo Settings -> Pages -> Source: GitHub Actions
-#   2. Uncomment the "push" and "schedule" triggers below. The nightly run makes
-#      past events drop off the Event galleries page and keeps the footer year current.
+# Runs on every push to main, nightly just after midnight Eastern (so past events
+# drop off the Event galleries page and the footer year stays current), and by
+# hand from the Actions tab.
 name: Deploy site
 
 on:
+  push:
+    branches: [main]
+  schedule:
+    # 05:10 UTC = 12:10 am Eastern (EST) / 1:10 am (EDT)
+    - cron: "10 5 * * *"
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  # schedule:
-  #   # 05:10 UTC = 12:10 am Eastern (EST) / 1:10 am (EDT)
-  #   - cron: "10 5 * * *"
 
 permissions:
   contents: read

@@ -150,7 +150,7 @@ That makes a folder with a draft post. Put the post's photos in the same folder,
 
 ### Upcoming events
 
-Each event in `data/events.yaml` has an `ends` date. Once that day is over (New York time), the event drops off the page on the next build. With the deploy workflow's nightly schedule turned on (see [Deploying](#deploying)), the site rebuilds just after midnight Eastern, so it happens on its own.
+Each event in `data/events.yaml` has an `ends` date. Once that day is over (New York time), the event drops off the page on the next build. The site rebuilds every night just after midnight Eastern (see [Deploying](#deploying)), so it happens on its own.
 
 ### Hidden portfolio categories
 
@@ -170,10 +170,10 @@ Until there's an endpoint, the form asks visitors to email directly instead.
 
 ### Deploying
 
-The site isn't hosted yet while I decide where it'll live. The repo includes a GitHub Actions workflow (`.github/workflows/deploy.yml`) that builds and publishes to GitHub Pages. For now it only runs when started by hand. To switch it on:
+The site is hosted on GitHub Pages. A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds it with Hugo and publishes it every time I push to `main`, and again each night just after midnight Eastern, so past events drop off on their own. To set it up on your own copy:
 
 1. In the repo, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. In `deploy.yml`, uncomment the `push` and `schedule` triggers, so the site deploys on every push to `main` and rebuilds nightly.
+2. Push to `main` (or run the workflow from the **Actions** tab).
 3. For a custom domain, add it under **Settings → Pages → Custom domain** and point your DNS at GitHub Pages ([GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)).
 
 Using it for your own site? Update `baseURL` in `hugo.toml`, and change or delete `static/CNAME`, which points at my domain.
